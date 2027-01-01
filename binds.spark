@@ -5,7 +5,7 @@
 #
 # aerc merges a section named twice, so its own keys stay as they are.
 # Alt-s on a mail (in the list, or open) pipes it to spark-aerc on a
-# terminal tab: its header, then spark>
+# terminal tab: its header, then sk>
 #
 #   Enter        the overview: every line quotes the mail
 #   words        ask the mail; follow-ups ride the same thread

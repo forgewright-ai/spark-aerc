@@ -3,7 +3,7 @@
 #
 # aerc pipes the message in (`:pipe -m -s spark-aerc`, the Alt-s line in
 # binds.spark) and hands over a terminal tab; this draws the mail's
-# header on it and asks at `spark> `:
+# header on it and asks at `sk> `:
 #
 #   Enter            the overview: `spark read` -- every line quotes
 #                    the mail, or an honest refusal
@@ -391,7 +391,7 @@ def ready():
 
 USAGE = """spark-aerc -- ask the mail you are reading (aerc runs it on Alt-s)
 
-  :pipe -m -s spark-aerc           a mail on stdin: its header, then spark>
+  :pipe -m -s spark-aerc           a mail on stdin: its header, then sk>
   :pipe -s spark-aerc --draft      your draft, from the review screen
 
   binds.spark has the three lines; README.md has the install.
@@ -454,7 +454,7 @@ def main(argv):
         reveal = has_reveal()
         asked = False
         while True:
-            tty.write("%sspark>%s " % (BOLD, RESET))
+            tty.write("%ssk>%s " % (BOLD, RESET))
             q = tty.line()
             if q is None:
                 break

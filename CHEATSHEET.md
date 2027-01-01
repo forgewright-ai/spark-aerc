@@ -40,7 +40,7 @@ Tabs and help
 ## 2. the mail, with spark
 
 Alt-s on a mail -- in the list, or open -- shows its header on a new
-tab, then `spark> `. q brings aerc back exactly as it was.
+tab, then `sk> `. q brings aerc back exactly as it was.
 
     Enter          the overview: every line quotes the mail
     words          ask the mail; follow-ups ride the same thread

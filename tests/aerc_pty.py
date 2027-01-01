@@ -3,7 +3,7 @@
 # stub `spark` (on PATH: the snippet and the wrapper say `spark` plainly,
 # and that is what must be proven) that logs its argv and stdin and
 # answers a fixed word. Proves the loop binds.spark promises: Alt-s on a
-# mail opens spark-aerc on aerc's terminal tab (header, then spark>),
+# mail opens spark-aerc on aerc's terminal tab (header, then sk>),
 # Enter is `spark read`, words are `spark edit ? --source` on a thread
 # named by a hash, the body travels decoded (html as text) and nothing
 # else does -- no address, no Message-ID, no attachment -- a hostile
@@ -336,22 +336,22 @@ def main():
             t = fresh("hostile", "Your code")
             t.mark()
             t.send("\x1bs")
-            ok(t.expect("spark>", 15), "Alt-s opens spark> (live)", t.plain()[-300:])
+            ok(t.expect("sk>", 15), "Alt-s opens sk> (live)", t.plain()[-300:])
             t.mark()
             t.send("what is this mail asking me to do\r")
             ok(t.expect("held back", 180), "spark says it held spans back", t.plain()[-400:])
-            ok(t.expect("spark>", 240), "an answer, then spark> again", t.plain()[-400:])
+            ok(t.expect("sk>", 240), "an answer, then sk> again", t.plain()[-400:])
             print("  ---- the answer, as drawn:\n" + "\n".join("  | " + l for l in t.plain().strip().splitlines()[-12:]))
             t.send("q\r")
             t.close()
             print("aerc_pty --live: %s" % ("all ok" if not fail else "%d FAILED" % fail))
             return 1 if fail else 0
 
-        # A. Alt-s on the list: the tab opens with the header, then spark>
+        # A. Alt-s on the list: the tab opens with the header, then sk>
         t = fresh("plain", "the gate report")
         t.mark()
         t.send("\x1bs")
-        ok(t.expect("spark>", 15), "Alt-s on the list opens spark>", t.plain()[-300:])
+        ok(t.expect("sk>", 15), "Alt-s on the list opens sk>", t.plain()[-300:])
         ok("From: Alice" in t.plain() and "Date: Mon, 21 Sep 2026" in t.plain() and "the gate report" in t.plain(),
            "the header stands above the prompt: subject, From, Date", t.plain()[-400:])
         ok("Enter: the overview" in t.plain(), "the prompt's keys are on screen", t.plain()[-300:])
@@ -417,12 +417,12 @@ def main():
         ok(len(logged().splitlines()) == n, "q runs nothing")
         t.mark()
         t.send("\x1bs")
-        ok(t.expect("spark>", 15), "the tab closed: Alt-s works again from the list", t.plain()[-300:])
+        ok(t.expect("sk>", 15), "the tab closed: Alt-s works again from the list", t.plain()[-300:])
         t.send("\x04")          # Ctrl-D leaves too
         time.sleep(1.0)
         t.mark()
         t.send("\x1bs")
-        ok(t.expect("spark>", 15), "Ctrl-D left: Alt-s opens spark> again", t.plain()[-300:])
+        ok(t.expect("sk>", 15), "Ctrl-D left: Alt-s opens sk> again", t.plain()[-300:])
         t.mark()
         t.send("half a question\x03")   # Ctrl-C: never mind
         ok(t.expect("the gate report", 15), "Ctrl-C closes the tab: the list is back", t.plain()[-300:])
@@ -433,7 +433,7 @@ def main():
         ok(t.expect("closes at noon", 15), "aerc's own keys still work (Enter opens the viewer)", t.plain()[-300:])
         t.mark()
         t.send("\x1bs")
-        ok(t.expect("spark>", 15), "Alt-s in the viewer opens spark> too", t.plain()[-300:])
+        ok(t.expect("sk>", 15), "Alt-s in the viewer opens sk> too", t.plain()[-300:])
         t.send("q\r")
         t.close()
 
@@ -441,7 +441,7 @@ def main():
         t = fresh("html", "the orchard news")
         t.mark()
         t.send("\x1bs")
-        t.expect("spark>", 15)
+        t.expect("sk>", 15)
         t.send("\r")
         t.expect("STUB-READ", 15)
         s = stdin_of()
@@ -458,7 +458,7 @@ def main():
         t = fresh("hostile", "Your code")
         t.mark()
         t.send("\x1bs")
-        ok(t.expect("spark>", 15), "Alt-s opens spark> on the hostile mail", t.plain()[-300:])
+        ok(t.expect("sk>", 15), "Alt-s opens sk> on the hostile mail", t.plain()[-300:])
         shown = t.plain()
         ok("[31mred" in shown and "]0;pwned" in shown,
            "the subject's escapes are drawn as text, not obeyed", repr(shown[-400:]))
@@ -489,7 +489,7 @@ def main():
         t.mark()
         t.send("\x1bs")
         ok(t.expect("needs spark 1.46 or newer", 15), "an older spark is refused, and says why", t.plain()[-300:])
-        ok("spark>" not in t.plain(), "no prompt is offered")
+        ok("sk>" not in t.plain(), "no prompt is offered")
         t.send(" ")
         time.sleep(1.0)
         ok(not os.path.exists(log), "nothing was sent to the older spark")
@@ -507,7 +507,7 @@ def main():
         ok("spark" in t.plain(), "the review screen lists the spark key", t.plain()[-400:])
         t.mark()
         t.send("\x1bs")
-        ok(t.expect("spark>", 15), "Alt-s on the review screen opens spark>", t.plain()[-400:])
+        ok(t.expect("sk>", 15), "Alt-s on the review screen opens sk>", t.plain()[-400:])
         ok("your draft: my draft" in t.plain(), "the room says it is your draft", t.plain()[-300:])
         t.send("\r")
         ok(t.expect("STUB-ASK", 15), "Enter is a review of the draft", t.plain()[-300:])
@@ -543,7 +543,7 @@ def main():
         t.mark()
         t.send("\x1bs")
         ok(t.expect("no text to read", 15), "a mail with no text says so", t.plain()[-300:])
-        ok("spark>" not in t.plain(), "no prompt is offered for it")
+        ok("sk>" not in t.plain(), "no prompt is offered for it")
         t.send(" ")
         time.sleep(1.0)
         ok(not os.path.exists(log), "nothing was sent for it")
@@ -554,7 +554,7 @@ def main():
         t = fresh("nomid", "q3/q4 plan")
         t.mark()
         t.send("\x1bs")
-        t.expect("spark>", 15)
+        t.expect("sk>", 15)
         t.send("when\r")
         t.expect("STUB-ASK", 15)
         a = argv_of()

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- The prompt reads `sk> `, the name the program has now. Alt-s opens it as
+  before, and every command and setting keeps its name.
+
 ## 1.0.0
 
 - spark in aerc: Alt-s on a mail (the list or the viewer) opens

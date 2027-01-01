@@ -3,7 +3,7 @@
 spark (https://spark.forgewright.ai) is your own AI on your own machine.
 This puts it under one key in aerc, the mail client: Alt-s on a mail --
 in the list, or open -- shows the mail's header on a new tab, then
-`spark> `:
+`sk> `:
 
     Enter              the overview: every line quotes the mail
     words              ask the mail; follow-ups ride the same thread
@@ -64,7 +64,7 @@ aerc 0.18 or newer, proven on 0.22 (`aerc -v`).
    cat ~/.local/share/spark-aerc/binds.spark >> binds.conf
    ```
 
-5. Start aerc again. Alt-s on a mail opens `spark> `.
+5. Start aerc again. Alt-s on a mail opens `sk> `.
 
 aerc merges a section named twice, so every key it had still works. An
 update is `git -C ~/.local/share/spark-aerc pull`; when `binds.spark`
